@@ -1,0 +1,523 @@
+/* ============================================================
+   CarTimeline — arkusz stylów
+   ============================================================ */
+:root{
+  --bg:#F1F2F4; --surface:#FFFFFF; --surface2:#F7F8FA;
+  --line:#DCE0E6; --line-soft:#E8EBEF;
+  --text:#17191D; --muted:#5D6572; --accent:#49607E;
+  --gen-bg:#E9ECF0; --gen-text:#6B7280;
+  --cat-zegary:#A8721E; --cat-ekrany:#21808D; --cat-bezp:#B4543F;
+  --cat-asyst:#6A58B5; --cat-lampy:#4E7D2C;
+  --cat-audio:#93419F; --cat-naped:#33689E;
+  --cat-podwozie:#5D6B79; --cat-komfort:#B34A72;
+  --glow:rgba(0,0,0,.10);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0F1115; --surface:#171A20; --surface2:#1D2129;
+    --line:#2A2F38; --line-soft:#232830;
+    --text:#E9EBEF; --muted:#98A0AC; --accent:#9DB4CE;
+    --gen-bg:#232833; --gen-text:#8C95A3;
+    --cat-zegary:#E3A44C; --cat-ekrany:#58BDCB; --cat-bezp:#E08A77;
+    --cat-asyst:#A99CE0; --cat-lampy:#96C25E;
+    --cat-audio:#CE8BD8; --cat-naped:#7FB3E8;
+    --cat-podwozie:#9FB0C0; --cat-komfort:#E58BA8;
+    --glow:rgba(0,0,0,.45);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0F1115; --surface:#171A20; --surface2:#1D2129;
+  --line:#2A2F38; --line-soft:#232830;
+  --text:#E9EBEF; --muted:#98A0AC; --accent:#9DB4CE;
+  --gen-bg:#232833; --gen-text:#8C95A3;
+  --cat-zegary:#E3A44C; --cat-ekrany:#58BDCB; --cat-bezp:#E08A77;
+  --cat-asyst:#A99CE0; --cat-lampy:#96C25E;
+  --cat-audio:#CE8BD8; --cat-naped:#7FB3E8;
+  --cat-podwozie:#9FB0C0; --cat-komfort:#E58BA8;
+  --glow:rgba(0,0,0,.45);
+}
+:root[data-theme="light"]{
+  --bg:#F1F2F4; --surface:#FFFFFF; --surface2:#F7F8FA;
+  --line:#DCE0E6; --line-soft:#E8EBEF;
+  --text:#17191D; --muted:#5D6572; --accent:#49607E;
+  --gen-bg:#E9ECF0; --gen-text:#6B7280;
+  --cat-zegary:#A8721E; --cat-ekrany:#21808D; --cat-bezp:#B4543F;
+  --cat-asyst:#6A58B5; --cat-lampy:#4E7D2C;
+  --cat-audio:#93419F; --cat-naped:#33689E;
+  --cat-podwozie:#5D6B79; --cat-komfort:#B34A72;
+  --glow:rgba(0,0,0,.10);
+}
+
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg); color:var(--text);
+  font-family:"Segoe UI",system-ui,-apple-system,sans-serif;
+  font-size:15px; line-height:1.55; -webkit-font-smoothing:antialiased;
+}
+.page{max-width:1180px;margin:0 auto;padding:32px 20px 64px}
+a{color:var(--accent)}
+
+/* ---------- header ---------- */
+header{margin-bottom:22px}
+.eyebrow{
+  font-family:"Bahnschrift","DIN Alternate","Franklin Gothic Medium","Arial Narrow",sans-serif;
+  font-size:12px;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--muted);margin:0 0 10px;
+}
+h1{
+  font-family:"Bahnschrift","DIN Alternate","Franklin Gothic Medium","Arial Narrow",sans-serif;
+  font-weight:600;font-stretch:condensed;
+  font-size:clamp(30px,5vw,46px);line-height:1.05;
+  letter-spacing:.01em;text-transform:uppercase;
+  margin:0 0 14px;text-wrap:balance;
+}
+h1 .thin{font-weight:300;color:var(--muted)}
+.lead{max-width:66ch;color:var(--muted);margin:0}
+.lead strong{color:var(--text);font-weight:600}
+
+/* ---------- views / steps ---------- */
+.view[hidden]{display:none}
+.step-eyebrow{
+  font-family:"Bahnschrift","DIN Alternate","Franklin Gothic Medium","Arial Narrow",sans-serif;
+  font-size:11px;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--accent);margin:26px 0 4px;font-weight:600;
+}
+.step-title{
+  font-family:"Bahnschrift","DIN Alternate","Franklin Gothic Medium","Arial Narrow",sans-serif;
+  font-weight:600;font-size:24px;letter-spacing:.02em;margin:0 0 6px;
+}
+.step-hint{color:var(--muted);font-size:13.5px;margin:0 0 20px;max-width:70ch}
+
+.crumbs{
+  display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;
+  font-size:13px;color:var(--muted);margin:18px 0 0;
+}
+.crumbs a{color:var(--accent);text-decoration:none;font-weight:600}
+.crumbs a:hover{text-decoration:underline}
+.crumbs .sep{opacity:.55}
+.crumbs strong{color:var(--text);font-weight:600}
+.crumbs .edit{
+  margin-left:6px;border:1px solid var(--line);border-radius:999px;
+  padding:2px 12px;font-size:12px;font-weight:600;background:var(--surface);
+}
+.crumbs .edit:hover{border-color:var(--accent);text-decoration:none}
+
+/* ---------- brand / model cards ---------- */
+.cards{display:grid;gap:16px}
+.cards.brands{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.cards.models{grid-template-columns:repeat(auto-fit,minmax(250px,1fr));margin-bottom:20px}
+.bcard,.mcard{
+  appearance:none;font:inherit;text-align:left;color:var(--text);
+  background:var(--surface);border:1px solid var(--line);border-radius:14px;
+  padding:24px 22px;cursor:pointer;display:flex;flex-direction:column;gap:10px;
+  box-shadow:0 4px 16px var(--glow);
+  transition:transform .18s,border-color .18s,box-shadow .18s,background .18s;
+}
+.bcard:hover,.mcard:hover{transform:translateY(-3px);border-color:var(--accent);box-shadow:0 12px 30px var(--glow)}
+.bcard:focus-visible,.mcard:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.bcard .logo{width:52px;height:52px;color:var(--text);opacity:.9}
+.bcard h2,.mcard h3{
+  margin:0;font-size:20px;
+  font-family:"Bahnschrift","DIN Alternate","Franklin Gothic Medium","Arial Narrow",sans-serif;
+  font-weight:600;letter-spacing:.03em;
+}
+.mcard h3{font-size:18px}
+.mcard h3 em{font-style:normal;font-weight:300;color:var(--muted);padding:0 3px}
+.bcard .sub,.mcard .sub{color:var(--muted);font-size:13px;margin:-4px 0 0}
+.bcard .stats,.mcard .stats{
+  font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;
+  border-top:1px solid var(--line-soft);padding-top:10px;margin-top:4px;
+}
+.bcard .stats b,.mcard .stats b{color:var(--text);font-weight:600}
+.bcard .go{
+  margin-top:auto;color:var(--accent);font-weight:600;font-size:13px;
+  display:flex;align-items:center;gap:6px;
+}
+.bcard:hover .go{gap:10px}
+.bcard .go::after{content:"→";transition:transform .18s}
+
+.mcard{position:relative;padding-right:52px}
+.mcard .chk{
+  position:absolute;top:18px;right:18px;width:22px;height:22px;
+  border:2px solid var(--line);border-radius:50%;flex:none;
+  display:flex;align-items:center;justify-content:center;
+  font-size:13px;line-height:1;color:transparent;transition:all .15s;
+}
+.mcard[aria-pressed="true"]{
+  border-color:var(--accent);
+  background:color-mix(in srgb,var(--accent) 8%,var(--surface));
+}
+.mcard[aria-pressed="true"] .chk{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+.mcard[aria-pressed="true"] .chk::before{content:"✓"}
+
+.mimg{height:130px;border-radius:8px;overflow:hidden;background:var(--surface2);margin:-4px 0 2px}
+.mimg img{width:100%;height:100%;object-fit:cover;display:block}
+.mimg.duo{display:grid;grid-template-columns:1fr 1fr;gap:2px}
+.mimg.duo span{display:block;overflow:hidden}
+
+.mbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btn{
+  appearance:none;font:inherit;font-size:14px;cursor:pointer;
+  border:1px solid var(--line);border-radius:999px;padding:9px 20px;
+  background:var(--surface);color:var(--text);font-weight:600;
+  transition:border-color .15s,opacity .15s,background .15s;
+  text-decoration:none;display:inline-block;
+}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--text);color:var(--bg);border-color:var(--text);padding:10px 26px}
+.btn.primary:disabled{opacity:.35;cursor:not-allowed}
+.btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* ---------- katalog wszystkich marek ---------- */
+.allbrands{margin-top:46px}
+.allbrands>h3{
+  font-family:"Bahnschrift","DIN Alternate","Franklin Gothic Medium","Arial Narrow",sans-serif;
+  font-size:13px;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--muted);margin:0 0 6px;padding-bottom:8px;border-bottom:1px solid var(--line);
+}
+.allbrands .sub{font-size:13px;color:var(--muted);margin:0 0 14px;max-width:74ch}
+.bsearch{
+  width:100%;max-width:380px;margin:0 0 16px;
+  font:inherit;font-size:14px;color:var(--text);
+  background:var(--surface);border:1px solid var(--line);border-radius:999px;
+  padding:9px 18px;outline:none;transition:border-color .15s;
+}
+.bsearch:focus{border-color:var(--accent)}
+.brandgrid{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(215px,1fr))}
+.btile{
+  appearance:none;font:inherit;text-align:left;color:var(--text);cursor:pointer;
+  background:var(--surface);border:1px solid var(--line);border-radius:11px;
+  padding:12px 14px;display:flex;align-items:center;gap:12px;
+  transition:transform .15s,border-color .15s,box-shadow .15s;
+}
+.btile:hover{transform:translateY(-2px);border-color:var(--accent);box-shadow:0 8px 20px var(--glow)}
+.btile:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.btile .mono{
+  flex:none;width:38px;height:38px;border-radius:50%;
+  border:1.5px solid var(--line);background:var(--surface2);
+  display:flex;align-items:center;justify-content:center;
+  font-family:"Bahnschrift","DIN Alternate","Franklin Gothic Medium","Arial Narrow",sans-serif;
+  font-weight:600;font-size:14px;letter-spacing:.02em;color:var(--accent);
+}
+.btile b{display:block;font-size:14px;font-weight:600;line-height:1.25}
+.btile small{display:block;color:var(--muted);font-size:11.5px;font-variant-numeric:tabular-nums}
+.btile .full{
+  margin-left:auto;flex:none;font-size:10px;font-weight:600;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--cat-lampy);
+  border:1px solid color-mix(in srgb,var(--cat-lampy) 45%,var(--line));
+  border-radius:999px;padding:2px 8px;
+}
+.bempty{color:var(--muted);font-size:13px;padding:8px 2px}
+
+/* ---------- profil marki (marki bez pełnej osi) ---------- */
+.bprofile{
+  margin-top:20px;background:var(--surface);border:1px solid var(--line);
+  border-radius:14px;box-shadow:0 8px 28px var(--glow);
+  display:grid;grid-template-columns:280px 1fr;gap:0;overflow:hidden;
+}
+.bprofile .pimg{background:var(--surface2);min-height:220px}
+.bprofile .pimg img{width:100%;height:100%;object-fit:cover;display:block}
+.bprofile .pbody{padding:24px 26px}
+.bprofile .pbody:first-child{grid-column:1/-1}
+.bprofile h2{
+  margin:0 0 2px;font-size:26px;
+  font-family:"Bahnschrift","DIN Alternate","Franklin Gothic Medium","Arial Narrow",sans-serif;
+  font-weight:600;letter-spacing:.02em;
+}
+.bprofile .pmeta{font-size:12.5px;color:var(--muted);margin:0 0 14px;font-variant-numeric:tabular-nums}
+.bprofile .pdesc{margin:0 0 16px;color:var(--muted);max-width:70ch}
+.bprofile .pdesc strong{color:var(--text)}
+.bprofile h4{
+  margin:16px 0 8px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--muted);font-family:"Bahnschrift","DIN Alternate","Franklin Gothic Medium","Arial Narrow",sans-serif;
+}
+.ptags{display:flex;flex-wrap:wrap;gap:7px}
+.ptags span{
+  border:1px solid var(--line);border-radius:999px;background:var(--surface2);
+  padding:4px 12px;font-size:12.5px;color:var(--text);
+}
+.ptags span.tech{border-color:color-mix(in srgb,var(--accent) 40%,var(--line));color:var(--accent);font-weight:600}
+.pstatus{
+  margin:20px 0 0;padding:12px 16px;border-radius:9px;font-size:13px;color:var(--muted);
+  background:var(--surface2);border:1px dashed var(--line);
+}
+.pstatus a{font-weight:600;text-decoration:none}
+.pstatus a:hover{text-decoration:underline}
+@media (max-width:720px){.bprofile{grid-template-columns:1fr}.bprofile .pimg{max-height:200px}}
+
+/* ---------- controls ---------- */
+.controls{display:flex;flex-direction:column;gap:8px;padding:14px 0 16px}
+.ctrl-group{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.ctrl-label{
+  font-family:"Bahnschrift","DIN Alternate","Franklin Gothic Medium","Arial Narrow",sans-serif;
+  font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-right:2px;
+}
+.chip{
+  appearance:none;border:1px solid var(--line);background:var(--surface);
+  color:var(--text);border-radius:999px;padding:6px 14px;
+  font:inherit;font-size:13px;cursor:pointer;
+  display:inline-flex;align-items:center;gap:7px;
+  transition:border-color .15s,background .15s;
+}
+.chip:hover{border-color:var(--muted)}
+.chip:focus-visible,.node:focus-visible,.fl:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.chip .swatch{width:9px;height:9px;border-radius:50%;background:var(--sw,var(--muted));flex:none}
+.chip[aria-pressed="true"]{
+  border-color:var(--sw,var(--accent));
+  background:color-mix(in srgb,var(--sw,var(--accent)) 12%,var(--surface));
+  font-weight:600;
+}
+.subchips{display:none;padding-left:4px}
+.subchips.on{display:flex}
+.subchips .chip{font-size:12px;padding:4px 12px}
+.legend-fl{font-size:12px;color:var(--muted)}
+.legend-fl .dia{
+  display:inline-block;width:8px;height:8px;background:var(--muted);
+  transform:rotate(45deg);margin:0 4px 0 2px;border-radius:1px;
+}
+
+/* ---------- timeline ---------- */
+.tl-wrap{
+  background:var(--surface);border:1px solid var(--line);border-radius:10px;
+  box-shadow:0 8px 28px var(--glow);overflow:hidden;
+}
+.tl-scroll{overflow-x:auto;overscroll-behavior-x:contain}
+.tl-inner{position:relative}
+.tl-years{position:relative;height:34px;border-bottom:1px solid var(--line);background:var(--surface2)}
+.yr{
+  position:absolute;top:0;bottom:0;display:flex;align-items:center;
+  font-family:"Bahnschrift","DIN Alternate","Franklin Gothic Medium","Arial Narrow",sans-serif;
+  font-size:12px;letter-spacing:.08em;color:var(--muted);
+  transform:translateX(8px);font-variant-numeric:tabular-nums;
+}
+.grid-v{position:absolute;top:0;bottom:0;width:1px;background:var(--line-soft)}
+.grid-v.decade{background:var(--line)}
+
+.tl-body{position:relative}
+.lane{position:relative;height:264px;border-bottom:1px solid var(--line)}
+.lane:last-child{border-bottom:none}
+.lane.alt{background:color-mix(in srgb,var(--surface2) 55%,var(--surface))}
+.lane-name{
+  position:sticky;left:0;z-index:6;display:inline-block;
+  margin:6px 0 0;padding:4px 16px 5px 12px;
+  background:linear-gradient(90deg,var(--surface) 65%,transparent);
+  font-family:"Bahnschrift","DIN Alternate","Franklin Gothic Medium","Arial Narrow",sans-serif;
+  font-size:14px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;
+  pointer-events:none;
+}
+.lane-name small{display:block;font-weight:400;font-size:10px;letter-spacing:.1em;color:var(--muted);text-transform:none}
+
+.gen{
+  position:absolute;height:20px;top:6px;
+  background:var(--gen-bg);border-radius:4px;
+  display:flex;align-items:center;padding:0 8px;
+  font-family:"Bahnschrift","DIN Alternate","Franklin Gothic Medium","Arial Narrow",sans-serif;
+  font-size:11px;letter-spacing:.08em;color:var(--gen-text);
+  white-space:nowrap;overflow:hidden;font-variant-numeric:tabular-nums;
+}
+button.gen{appearance:none;border:0;cursor:pointer;transition:background .15s,color .15s}
+button.gen:hover{background:color-mix(in srgb,var(--accent) 22%,var(--gen-bg));color:var(--text)}
+.gen.selected{box-shadow:0 0 0 2px var(--accent);color:var(--text)}
+.fl{
+  appearance:none;border:0;background:none;padding:6px;margin:0;cursor:pointer;
+  position:absolute;top:1px;z-index:4;line-height:0;
+}
+.fl i{
+  display:block;width:9px;height:9px;background:var(--surface);
+  border:2px solid var(--muted);transform:rotate(45deg);border-radius:1px;
+  transition:transform .15s,border-color .15s;
+}
+.fl:hover i,.fl.selected i{transform:rotate(45deg) scale(1.3);border-color:var(--accent);background:var(--accent)}
+
+.node{
+  appearance:none;border:0;background:none;padding:0;margin:0;
+  position:absolute;width:96px;cursor:pointer;
+  display:flex;flex-direction:column;align-items:center;gap:5px;
+  color:var(--text);font:inherit;transition:opacity .25s;
+}
+.node .dot{
+  width:15px;height:15px;border-radius:50%;flex:none;
+  background:var(--c);border:2.5px solid var(--surface);
+  box-shadow:0 0 0 1.5px var(--c);transition:transform .15s;
+}
+.node:hover .dot{transform:scale(1.35)}
+.node .lbl{font-size:10.5px;line-height:1.25;text-align:center;max-width:96px;color:var(--muted)}
+.node .lbl b{display:block;color:var(--text);font-weight:600;font-size:11px}
+.node.selected .dot{transform:scale(1.45);box-shadow:0 0 0 2px var(--c),0 0 14px var(--c)}
+.tl-body.filtered .node:not(.match){opacity:.15}
+.tl-body.filtered .node.match .dot{box-shadow:0 0 0 1.5px var(--c),0 0 12px var(--c)}
+
+svg.wires{position:absolute;inset:0;pointer-events:none;overflow:visible}
+.wire{fill:none;stroke-width:2;stroke-linecap:round;opacity:.85}
+.wire-dim{fill:none;stroke-width:6;opacity:.12;stroke-linecap:round}
+
+@keyframes popin{from{opacity:0;transform:translateY(6px) scale(.6)}to{opacity:1;transform:none}}
+.anim .node{animation:popin .45s cubic-bezier(.2,.9,.3,1.3) both;animation-delay:var(--d,0s)}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+
+/* ---------- detail panel ---------- */
+.detail{
+  margin-top:18px;background:var(--surface);
+  border:1px solid var(--line);border-left:4px solid var(--dc,var(--line));
+  border-radius:10px;padding:18px 22px;
+  display:grid;grid-template-columns:150px 1fr;gap:6px 26px;
+  min-height:128px;transition:border-color .2s;
+}
+.detail .year{
+  font-family:"Bahnschrift","DIN Alternate","Franklin Gothic Medium","Arial Narrow",sans-serif;
+  font-weight:600;font-stretch:condensed;font-size:44px;line-height:1;
+  color:var(--dc,var(--muted));font-variant-numeric:tabular-nums;
+}
+.detail .year.small{font-size:22px;line-height:1.15}
+.detail .meta{font-size:12px;color:var(--muted);letter-spacing:.04em;margin-top:6px}
+.detail h2{
+  margin:0 0 6px;font-size:19px;
+  font-family:"Bahnschrift","DIN Alternate","Franklin Gothic Medium","Arial Narrow",sans-serif;
+  font-weight:600;letter-spacing:.02em;
+}
+.detail p{margin:0;color:var(--muted);max-width:70ch}
+.detail p strong{color:var(--text)}
+.detail .cat-tag{
+  display:inline-block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--dc,var(--muted));font-weight:600;margin-bottom:4px;
+  font-family:"Bahnschrift","DIN Alternate","Franklin Gothic Medium","Arial Narrow",sans-serif;
+}
+.detail .world-tag{
+  display:inline-block;font-size:10px;letter-spacing:.1em;text-transform:uppercase;
+  font-weight:700;color:var(--bg);background:var(--dc,var(--accent));
+  border-radius:999px;padding:2px 9px;margin-left:8px;vertical-align:2px;
+}
+.detail img.evimg{max-width:100%;border-radius:8px;margin-top:12px;border:1px solid var(--line)}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.lnk{
+  display:inline-flex;align-items:center;gap:6px;
+  border:1px solid var(--line);border-radius:999px;
+  padding:5px 13px;font-size:12.5px;text-decoration:none;color:var(--text);
+  background:var(--surface2);transition:border-color .15s;
+}
+.lnk:hover{border-color:var(--dc,var(--accent))}
+.lnk span{color:var(--muted);font-size:11px}
+.gwrap{grid-column:1/-1;min-width:0}
+.gallery{display:flex;gap:10px;overflow-x:auto;overscroll-behavior-x:contain;padding:2px 0 6px;margin-top:12px}
+.gallery a{flex:none;line-height:0}
+.gallery img{height:112px;width:auto;border-radius:8px;border:1px solid var(--line);display:block;transition:transform .15s}
+.gallery a:hover img{transform:scale(1.03)}
+.gph{font-size:12px;color:var(--muted);line-height:1.4}
+.gcredit{font-size:10.5px;color:var(--muted);margin-top:2px}
+@media (max-width:640px){
+  .detail{grid-template-columns:1fr}
+  .detail .year{font-size:34px}
+}
+
+/* ---------- porównanie lifting: przed / po ---------- */
+.cmp{grid-column:1/-1;margin-top:16px;border-top:1px solid var(--line-soft);padding-top:16px}
+.cmp h3{
+  margin:0 0 10px;font-size:12px;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--muted);font-family:"Bahnschrift","DIN Alternate","Franklin Gothic Medium","Arial Narrow",sans-serif;
+}
+.cmp-imgs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+.cmp-imgs figure{margin:0;min-width:0}
+.cmp-imgs .ph{
+  display:block;height:190px;border-radius:8px;overflow:hidden;
+  background:var(--surface2);border:1px solid var(--line);line-height:0;
+}
+.cmp-imgs .ph a{display:block;height:100%}
+.cmp-imgs .ph img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .2s}
+.cmp-imgs .ph:hover img{transform:scale(1.03)}
+.cmp-imgs .ph .gph{display:flex;align-items:center;justify-content:center;height:100%;line-height:1.4;padding:0 14px;text-align:center}
+.cmp-imgs figcaption{
+  font-size:12px;margin-top:6px;color:var(--muted);line-height:1.35;
+}
+.cmp-imgs figcaption b{
+  color:var(--text);font-weight:700;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;
+  display:inline-block;margin-right:6px;
+}
+.cmp-imgs figcaption b.after{color:var(--dc,var(--accent))}
+.cmp-el{
+  border:1px solid var(--line-soft);border-radius:10px;
+  padding:14px 16px;margin-top:12px;background:var(--surface);
+}
+.cmp-el h4{
+  margin:0 0 10px;font-size:13px;letter-spacing:.1em;text-transform:uppercase;
+  font-family:"Bahnschrift","DIN Alternate","Franklin Gothic Medium","Arial Narrow",sans-serif;
+  font-weight:600;color:var(--text);
+}
+.cmp-el-cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.cmp-el-cols>div{min-width:0}
+.cmp-el-cols b{
+  display:block;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--muted);font-weight:700;margin-bottom:3px;
+  font-family:"Bahnschrift","DIN Alternate","Franklin Gothic Medium","Arial Narrow",sans-serif;
+}
+.cmp-el-cols b.after{color:var(--dc,var(--accent))}
+.cmp-el-cols p{margin:0 0 9px;font-size:13px;color:var(--muted);line-height:1.45}
+.elph{
+  display:block;height:132px;border-radius:8px;overflow:hidden;
+  background:var(--surface2);border:1px solid var(--line);line-height:0;
+}
+.elph a{display:block;height:100%}
+.elph img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .2s}
+.elph:hover img{transform:scale(1.04)}
+.elph .gph{display:flex;align-items:center;justify-content:center;height:100%;line-height:1.4;padding:0 12px;text-align:center}
+.elph a.ph-link,.ph a.ph-link,.ph-link{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  height:100%;gap:4px;text-decoration:none;line-height:1.35;padding:0 12px;text-align:center;
+  transition:background .15s;
+}
+.ph-link:hover{background:color-mix(in srgb,var(--accent) 7%,var(--surface2))}
+.ph-link .mag{font-size:19px}
+.ph-link .lab{font-size:12px;font-weight:600;color:var(--accent)}
+.ph-link .src{font-size:10.5px;color:var(--muted)}
+.evel{max-width:360px;margin-top:12px;height:150px}
+@media (max-width:640px){
+  .cmp-imgs{grid-template-columns:1fr}
+  .cmp-el-cols{grid-template-columns:1fr}
+}
+
+/* ---------- lampy: porównanie technologii ---------- */
+.lamps{margin-top:44px}
+.lamps>h3, .insight h3{
+  font-family:"Bahnschrift","DIN Alternate","Franklin Gothic Medium","Arial Narrow",sans-serif;
+  font-size:13px;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--muted);margin:0 0 6px;padding-bottom:8px;border-bottom:1px solid var(--line);
+}
+.lamps .sub{font-size:13px;color:var(--muted);margin:0 0 18px;max-width:74ch}
+.lampgrid{display:grid;gap:14px}
+.lamp{
+  background:var(--surface);border:1px solid var(--line);border-radius:10px;
+  padding:16px 18px;display:grid;gap:12px;
+  grid-template-columns:210px 1fr;align-items:center;
+}
+.lamp .head h4{
+  margin:0 0 2px;font-size:16px;
+  font-family:"Bahnschrift","DIN Alternate","Franklin Gothic Medium","Arial Narrow",sans-serif;
+  letter-spacing:.03em;
+}
+.lamp .head .era{
+  font-size:12px;color:var(--cat-lampy);font-weight:600;
+  font-variant-numeric:tabular-nums;
+}
+.lamp .head p{margin:6px 0 0;font-size:12.5px;color:var(--muted);line-height:1.45}
+.lamp .viz{min-width:0}
+.lamp svg{display:block;width:100%;height:auto;border-radius:6px;background:#101318}
+.lamp .specs{
+  display:flex;gap:18px;flex-wrap:wrap;margin-top:8px;
+  font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums;
+}
+.lamp .specs b{color:var(--text);font-weight:600}
+.lamp .shots{display:flex;gap:12px;flex-wrap:wrap;margin-top:12px}
+.lamp figure.shot{margin:0;width:156px}
+.lamp .shot .simg{display:block;line-height:0}
+.lamp .shot img{width:100%;height:90px;object-fit:cover;border-radius:6px;border:1px solid var(--line)}
+.lamp .shot figcaption{font-size:10.5px;color:var(--muted);margin-top:4px;line-height:1.3}
+@media (max-width:720px){.lamp{grid-template-columns:1fr}}
+
+/* ---------- insight / footer ---------- */
+.insight{margin-top:44px;max-width:76ch}
+.insight h3{margin-bottom:12px}
+.insight p{margin:0 0 12px;color:var(--muted)}
+.insight p strong{color:var(--text)}
+footer{margin-top:36px;padding-top:14px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}

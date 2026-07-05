@@ -1,0 +1,10 @@
+# pliki lokalne / systemowe
+Thumbs.db
+Desktop.ini
+*.log
+
+# ustawienia lokalne narzędzi
+.claude/settings.local.json
+
+# pliki tymczasowe testów
+test-*.html
