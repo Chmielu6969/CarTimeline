@@ -108,6 +108,60 @@
           ["Reflektory","LED High Performance","Multibeam LED z 84 diodami (opcja)"],
           ["Kierownica","klasyczna","z dotykowymi panelami jak w klasie S"]],
          img:{before:"Mercedes-Benz W205 2015",after:"Mercedes-Benz W205 2019 facelift"}}
+       ]},
+      {cls:"CLS",name:"CLS",sub:"czterodrzwiowe coupé (od 2004)",
+       gens:[["C219",2004,2010],["C218",2011,2018],["C257",2018,2024]],
+       fl:[
+        {gen:"C218",year:2014,desc:"Lifting, przy którym zadebiutowały pierwsze na świecie matrycowe reflektory Multibeam LED — CLS znów wyprzedził klasę S.",
+         changes:[
+          ["Reflektory","bi-ksenon lub full LED z 2011 r.","Multibeam LED — 24 niezależnie sterowane diody na lampę (premiera światowa)"],
+          ["Atrapa","dwie poprzeczne lamele","pojedyncza szeroka lamela i większa gwiazda"],
+          ["Multimedia","COMAND z pokrętłem","COMAND Online z touchpadem nad pokrętłem"]],
+         img:{before:"Mercedes-Benz C218 2012 CLS",after:"Mercedes-Benz C218 2015 facelift"}},
+        {gen:"C257",year:2021,desc:"Delikatne odświeżenie trzeciej generacji: nowe zderzaki, kierownica i uporządkowana gama silników z 48 V.",
+         changes:[
+          ["Pas przedni","zderzaki z 2018 r.","zderzak w stylu AMG-Line w standardzie, nowa lamela atrapy"],
+          ["Kierownica","klasyczna z przyciskami","kapsułowa z panelami dotykowymi"],
+          ["Silniki","szeroka gama benzyn i diesli","tylko jednostki z miękką hybrydą 48 V"]],
+         img:{before:"Mercedes-Benz C257 2018 CLS",after:"Mercedes-Benz C257 2021 facelift"}}
+       ]},
+      {cls:"GLE",name:"GLE (d. Klasa M)",sub:"SUV klasy wyższej (od 1997)",
+       gens:[["W163",1997,2005],["W164",2005,2011],["W166",2011,2019],["V167",2019,2027]],
+       fl:[
+        {gen:"W163",year:2001,desc:"Duża poprawka pierwszej Klasy M po krytyce jakości: nowe wnętrze, lakierowane zderzaki, ESP w standardzie.",
+         changes:[
+          ["Zderzaki i listwy","szare, nielakierowane tworzywo","lakierowane w kolorze nadwozia"],
+          ["Wnętrze","krytykowane tworzywa i spasowanie","nowa deska rozdzielcza, lepsze materiały"],
+          ["Bezpieczeństwo","4ETS","ESP i asystent hamowania BAS w standardzie"]],
+         img:{before:"Mercedes-Benz W163 1998 ML",after:"Mercedes-Benz W163 2002 facelift"}},
+        {gen:"W166",year:2015,desc:"Lifting, który zmienił nazwę: Klasa M (ML) stała się GLE — literą „E” Mercedes uporządkował hierarchię SUV-ów.",
+         changes:[
+          ["Nazwa","ML — Klasa M","GLE: „GL” = SUV, „E” = pozycja odpowiadająca klasie E"],
+          ["Pas przedni","reflektory i zderzaki z 2011 r.","nowe lampy full LED i zderzaki"],
+          ["Skrzynia","7G-Tronic","9G-Tronic"],
+          ["Napęd","benzyny i diesle","GLE 500 e — pierwszy SUV plug-in Mercedesa"]],
+         img:{before:"Mercedes-Benz W166 2012 ML",after:"Mercedes-Benz W166 GLE 2016 facelift"}}
+       ]},
+      {cls:"GLS",name:"GLS (d. GL)",sub:"pełnowymiarowy SUV (od 2006)",
+       gens:[["X164",2006,2012],["X166",2012,2019],["X167",2019,2027]],
+       fl:[
+        {gen:"X166",year:2016,desc:"GL staje się GLS — „klasą S wśród SUV-ów”: nowa nazwa, 9G-Tronic i odświeżony przód.",
+         changes:[
+          ["Nazwa","GL","GLS: „S” sygnalizuje flagowca w rodzinie SUV-ów"],
+          ["Pas przedni","lampy i atrapa z 2012 r.","nowe reflektory LED i zderzaki"],
+          ["Skrzynia","7G-Tronic","9G-Tronic"]],
+         img:{before:"Mercedes-Benz X166 2013 GL",after:"Mercedes-Benz X166 GLS 2017 facelift"}}
+       ]},
+      {cls:"GT",name:"AMG GT",sub:"sportowe coupé AMG (od 2014)",
+       gens:[["C190",2014,2021],["C192",2023,2027]],
+       fl:[
+        {gen:"C190",year:2018,desc:"Lifting z kokpitem rodem z wyścigów: cyfrowe zegary, dotykowe „klawisze” na konsoli i AMG Dynamics.",
+         changes:[
+          ["Zegary","analogowe ze wstawką ekranu","w pełni cyfrowe 12,3″"],
+          ["Konsola","klasyczne przyciski","panele dotykowe z miniaturowymi ekranikami w kształcie V8"],
+          ["Światła","full LED z 2014 r.","nowa grafika, standard w całej gamie"],
+          ["Jazda","tryby DYNAMIC SELECT","AMG Dynamics — 6 charakterystyk aż po tryb driftu (GT R)"]],
+         img:{before:"Mercedes-AMG GT 2015",after:"Mercedes-AMG GT 2019 facelift"}}
        ]}
     ],
     events:[
@@ -156,7 +210,24 @@
       {cls:"C",year:2018,gen:"W205",cat:"zegary",sub:"cyfrowe",title:"Cyfrowe zegary (opcja)",desc:"Po liftingu klasa C dostaje w pełni cyfrowy ekran zegarów 12,3″ — pięć lat po debiucie w klasie S."},
       {cls:"C",year:2021,gen:"W206",cat:"zegary",sub:"cyfrowe",title:"Cyfrowe zegary w standardzie",desc:"Koniec analogowych wskazówek w klasie C: droga z flagowca do standardu zajęła 8 lat."},
       {cls:"C",year:2022,gen:"W206",cat:"ekrany",sub:"ekran",title:"MBUX + pionowy ekran",desc:"Pionowy ekran 11,9″ i MBUX drugiej generacji — wnętrze klasy C niemal jak w klasie S, rok po jej premierze."},
-      {cls:"C",year:2022,gen:"W206",cat:"naped",sub:"hybryda",title:"Plug-in ~100 km zasięgu",desc:"C 300 e z baterią 25,4 kWh przejeżdża na prądzie ok. 100 km — kompakt premium zaczyna jeździć po mieście wyłącznie elektrycznie."}
+      {cls:"C",year:2022,gen:"W206",cat:"naped",sub:"hybryda",title:"Plug-in ~100 km zasięgu",desc:"C 300 e z baterią 25,4 kWh przejeżdża na prądzie ok. 100 km — kompakt premium zaczyna jeździć po mieście wyłącznie elektrycznie."},
+      /* ---- CLS ---- */
+      {cls:"CLS",year:2004,gen:"C219",cat:"podwozie",sub:"pneumatyka",title:"AIRMATIC w standardzie",desc:"Pierwsze czterodrzwiowe coupé świata debiutuje z pneumatycznym zawieszeniem w standardzie — komfort klasy S w nadwoziu o linii coupé. CLS zapoczątkował cały segment."},
+      {cls:"CLS",year:2011,gen:"C218",cat:"lampy",sub:"przednie",world:true,title:"Pierwszy pełny LED świata",desc:"CLS drugiej generacji (pokazany w 2010 r.) jako pierwszy samochód seryjny oświetla drogę wyłącznie diodami — z charakterystyczną „brwią” świateł dziennych."},
+      {cls:"CLS",year:2014,gen:"C218",cat:"lampy",sub:"adaptacyjne",world:true,title:"Multibeam LED (24 diody)",desc:"Pierwszy matrycowy reflektor Mercedesa: 24 niezależnie sterowane diody „wycinają” z wiązki nadjeżdżające auta. Dwa lata później klasa E dostała wersję z 84 diodami."},
+      {cls:"CLS",year:2018,gen:"C257",cat:"naped",sub:"hybryda",title:"EQ Boost 48 V",desc:"CLS 450 z nowym R6 M256 i rozrusznikiem-alternatorem 48 V: 22 KM elektrycznej asysty, żeglowanie z wyłączonym silnikiem — miękka hybryda wchodzi do gamy na dobre."},
+      /* ---- GLE ---- */
+      {cls:"GLE",year:1997,gen:"W163",cat:"naped",sub:"awd",title:"4ETS zamiast blokad",desc:"Pierwszy SUV Mercedesa: elektroniczna kontrola trakcji 4ETS przyhamowuje buksujące koła zamiast ciężkich mechanicznych blokad — patent stosowany w SUV-ach do dziś."},
+      {cls:"GLE",year:2005,gen:"W164",cat:"podwozie",sub:"pneumatyka",title:"AIRMATIC w SUV-ie",desc:"Druga generacja porzuca ramę na rzecz nadwozia samonośnego i oferuje pełne zawieszenie pneumatyczne z pakietem terenowym."},
+      {cls:"GLE",year:2015,gen:"W166",cat:"naped",sub:"hybryda",title:"GLE 500 e — pierwszy SUV plug-in",desc:"Wraz ze zmianą nazwy z ML na GLE debiutuje pierwsza ładowana z gniazdka hybryda w SUV-ie Mercedesa: 3.0 V6 + 116-konny silnik elektryczny."},
+      {cls:"GLE",year:2019,gen:"V167",cat:"podwozie",sub:"aktywne",world:true,title:"E-Active Body Control 48 V",desc:"Jedyne seryjne zawieszenie sterujące każdym kołem z osobna w sieci 48 V; tryb „bujania” potrafi uwolnić zakopane w piasku auto."},
+      /* ---- GLS ---- */
+      {cls:"GLS",year:2006,gen:"X164",cat:"komfort",sub:"fotele",title:"Siedem pełnowymiarowych miejsc",desc:"GL powstał z myślą o Ameryce: trzy rzędy foteli dla dorosłych i komfort limuzyny — fundament pozycji „klasy S wśród SUV-ów”."},
+      {cls:"GLS",year:2019,gen:"X167",cat:"ekrany",sub:"ekran",title:"MBUX w trzech rzędach",desc:"Dwa ekrany 12,3″ z przodu, opcjonalne ekrany dla drugiego rzędu i tablet w podłokietniku, z którego pasażerowie sterują całym systemem."},
+      /* ---- AMG GT ---- */
+      {cls:"GT",year:2014,gen:"C190",cat:"naped",sub:"skrzynia",title:"Transaxle i „gorące V”",desc:"Skrzynia 7G-DCT przeniesiona do tylnej osi (układ transaxle) i V8 4.0 biturbo z turbosprężarkami w rozwidleniu bloku — recepta na idealny rozkład mas."},
+      {cls:"GT",year:2016,gen:"C190",cat:"podwozie",sub:"skret",title:"GT R: tylna oś skrętna",desc:"„Bestia z Zielonego Piekła”: pierwsza skrętna tylna oś w Mercedesie, aktywna aerodynamika i 585 KM — wersja R rozpoczyna drabinkę GT → GT S → GT C → GT R."},
+      {cls:"GT",year:2023,gen:"C192",cat:"naped",sub:"awd",title:"4MATIC+ w AMG GT",desc:"Druga generacja przechodzi na napęd obu osi z w pełni zmiennym rozdziałem momentu i trybem Drift — koniec czysto tylnonapędowego GT."}
     ]
   };
 })();

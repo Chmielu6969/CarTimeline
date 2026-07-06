@@ -23,6 +23,8 @@
     <p class="step-hint">Możesz przeglądać jedną markę albo zestawić Mercedesa z BMW w trybie porównania — modele ustawią się wtedy parami naprzeciwko siebie.</p>
     <div class="cards brands" id="brandCards"></div>
 
+    <a class="guide-cta" href="#/nazwy"><b>Nie wiesz, czym różni się AMG 43 od 63 albo M340i od M3?</b><span>Otwórz przewodnik po nazwach i wersjach silnikowych — klasy, liczby, drabinka AMG i drabinka M wytłumaczone tak, żeby każdy się odnalazł.</span><span class="arr">→</span></a>
+
     <section class="allbrands">
       <h3>Wszystkie marki</h3>
       <p class="sub">Pełny katalog marek — każdą można otworzyć i zobaczyć jej profil: kraj, rok założenia, linie modelowe i technologie-wizytówki. Marki oznaczone „pełna oś” mają kompletną, interaktywną oś czasu.</p>
@@ -36,6 +38,15 @@
     <nav class="crumbs" id="bCrumbs"></nav>
     <p class="step-eyebrow">Profil marki</p>
     <div class="bprofile" id="bprofile"></div>
+  </section>
+
+  <!-- ============ PRZEWODNIK PO NAZWACH ============ -->
+  <section class="view" id="viewGuide" hidden>
+    <nav class="crumbs" id="gCrumbs"></nav>
+    <p class="step-eyebrow">Przewodnik</p>
+    <h2 class="step-title">Nazwy i wersje silnikowe — jak je czytać</h2>
+    <p class="step-hint">Każde oznaczenie rozłożone na części: co mówi litera, co liczba, a co końcówka. Dzięki temu odróżnisz pakiet stylistyczny od prawdziwego AMG czy M — i będziesz wiedzieć, że C 300 wcale nie ma trzylitrowego silnika.</p>
+    <div id="guideBody"></div>
   </section>
 
   <!-- ============ KROK 2: MODELE ============ -->
@@ -54,7 +65,7 @@
   <!-- ============ KROK 3: OŚ CZASU ============ -->
   <section class="view" id="viewTimeline" hidden>
     <nav class="crumbs" id="tlCrumbs"></nav>
-    <p class="step-hint" style="margin-top:14px">Kliknij punkt, aby zobaczyć szczegóły z galerią zdjęć i odnośnikami do filmów oraz materiałów prasowych. <strong>Szare paski generacji też są klikalne</strong> — pokazują zdjęcia poglądowe danej generacji. Znaczniki <span class="legend-fl"><span class="dia"></span></span> to <strong>liftingi</strong> — każdy otwiera porównanie „przed / po” ze zdjęciami i tabelą zmian element po elemencie.</p>
+    <p class="step-hint" style="margin-top:14px">Kliknij punkt, aby zobaczyć szczegóły z galerią zdjęć i odnośnikami do filmów oraz materiałów prasowych. <strong>Szare paski generacji też są klikalne</strong> — pokazują zdjęcia poglądowe danej generacji. Znaczniki <span class="legend-fl"><span class="dia"></span></span> to <strong>liftingi</strong> — każdy otwiera porównanie „przed / po” ze zdjęciami i tabelą zmian element po elemencie. Gubisz się w oznaczeniach typu 43/53/63 albo M340i? Zajrzyj do <a href="#/nazwy">przewodnika po nazwach</a>.</p>
 
     <div class="controls">
       <div class="ctrl-group" id="catChips"></div>
@@ -94,6 +105,7 @@
 <script src="js/catalog.js"></script>
 <script src="js/data-mercedes.js"></script>
 <script src="js/data-bmw.js"></script>
+<script src="js/guide.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>

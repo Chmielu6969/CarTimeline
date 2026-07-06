@@ -15,7 +15,8 @@
   var VS_PAIRS=[
     {label:"Flagowce",mb:"S",bmw:"7"},
     {label:"Klasa średnia-wyższa",mb:"E",bmw:"5"},
-    {label:"Kompaktowe sedany",mb:"C",bmw:"3"}
+    {label:"Kompaktowe sedany",mb:"C",bmw:"3"},
+    {label:"SUV-y klasy wyższej",mb:"GLE",bmw:"X5"}
   ];
 
   /* ================= POMOCNICZE ================= */
@@ -42,13 +43,22 @@
       '<a class="lnk" target="_blank" rel="noopener" href="https://www.google.com/search?q=site:'+b.press+'+'+enc(gen+" "+title)+'">📄 Prasa i dokumentacja <span>'+b.press+'</span></a>'+
       '</div>';
   }
+  /* tytuły artykułów Wikipedii dla generacji; GEN_WIKI nadpisuje
+     przypadki, w których kod nadwozia nie ma własnego artykułu */
+  var GEN_WIKI={
+    C190:["Mercedes-AMG_GT","Mercedes-Benz_C190"],
+    C192:["Mercedes-AMG_GT_(C192)","Mercedes-AMG_GT"],
+    V167:["Mercedes-Benz_V167","Mercedes-Benz_GLE-Class","Mercedes-Benz_GLE"],
+    X167:["Mercedes-Benz_X167","Mercedes-Benz_GLS-Class","Mercedes-Benz_GLS"]
+  };
   function wikiTitles(bk,code,cls){
+    if(GEN_WIKI[code])return GEN_WIKI[code];
     if(bk==="mb"){
-      var cn={S:"S-Class",E:"E-Class",C:"C-Class"}[cls];
-      return ["Mercedes-Benz_"+code,"Mercedes-Benz_"+cn+"_("+code+")"];
+      var cn={S:"S-Class",E:"E-Class",C:"C-Class",CLS:"CLS-Class",GLE:"M-Class",GLS:"GL-Class",GT:"AMG_GT"}[cls];
+      return ["Mercedes-Benz_"+code,"Mercedes-Benz_"+cn+"_("+code+")","Mercedes-Benz_"+cn];
     }
-    var sn={"7":"7_Series","5":"5_Series","3":"3_Series"}[cls];
-    return ["BMW_"+code,"BMW_"+sn+"_("+code+")"];
+    var sn={"7":"7_Series","5":"5_Series","3":"3_Series",X5:"X5"}[cls];
+    return ["BMW_"+code,"BMW_"+sn+"_("+code+")","BMW_"+sn];
   }
   function catTag(e){
     var t=CATS[e.cat].name;
@@ -121,6 +131,7 @@
     home:document.getElementById("viewHome"),
     models:document.getElementById("viewModels"),
     brand:document.getElementById("viewBrand"),
+    guide:document.getElementById("viewGuide"),
     tl:document.getElementById("viewTimeline")
   };
   function showView(name){
@@ -133,6 +144,7 @@
     var parts=h.split("/").filter(Boolean);
     if(!parts.length){showHome();return}
     var b=parts[0];
+    if(b==="nazwy"){showGuide();return}
     if(b==="b"&&parts[1]){
       var entry=CT.catalogByKey(decodeURIComponent(parts[1]));
       if(!entry){showHome();return}
@@ -176,12 +188,13 @@
       wrap.appendChild(c);
     });
     var totalEv=BRANDS.mb.events.length+BRANDS.bmw.events.length;
+    var pairTxt=VS_PAIRS.map(function(p){return p.mb+" vs "+p.bmw}).join(" · ");
     var vs=document.createElement("button");
     vs.className="bcard";vs.type="button";
     vs.innerHTML=LOGOS.vs+
       "<h2>Mercedes vs BMW</h2>"+
       '<p class="sub">Tryb porównania: modele obu marek parami na jednej osi — kto był pierwszy z ksenonami, cyfrowymi zegarami, autonomią?</p>'+
-      '<div class="stats"><b>3</b> pary modeli · <b>'+totalEv+"</b> premier technologii · S vs 7 · E vs 5 · C vs 3</div>"+
+      '<div class="stats"><b>'+VS_PAIRS.length+"</b> "+pl(VS_PAIRS.length,"para","pary","par")+" modeli · <b>"+totalEv+"</b> premier technologii · "+pairTxt+"</div>"+
       '<span class="go">Wybierz porównania</span>';
     vs.addEventListener("click",function(){location.hash="#/vs"});
     wrap.appendChild(vs);
@@ -210,6 +223,18 @@
   function showHome(){
     brand=null;
     showView("home");
+  }
+
+  /* ================= PRZEWODNIK PO NAZWACH ================= */
+  var guideBuilt=false;
+  function showGuide(){
+    brand=null;
+    if(!guideBuilt){
+      document.getElementById("gCrumbs").innerHTML='<a href="#/">← Wróć do wyboru marki</a>';
+      CT.buildGuide(document.getElementById("guideBody"));
+      guideBuilt=true;
+    }
+    showView("guide");
   }
 
   /* ================= PROFIL MARKI (bez pełnej osi) ================= */
@@ -587,12 +612,12 @@
           "</div>";
       }
       html+=c.changes.map(function(ch,ci){
-        var term=termFor(ch[0]);
+        var hasSlot=!!(termFor(ch[0])||ch[3]);
         function slot(k){return '<span class="ph elph" data-slot="'+k+ci+'"><span class="gph">Szukam zdjęcia elementu…</span></span>'}
         return '<div class="cmp-el"><h4>'+ch[0]+"</h4>"+
           '<div class="cmp-el-cols">'+
-            "<div><b>Przed</b><p>"+ch[1]+"</p>"+(term?slot("b"):"")+"</div>"+
-            '<div><b class="after">Po</b><p>'+ch[2]+"</p>"+(term?slot("a"):"")+"</div>"+
+            "<div><b>Przed</b><p>"+ch[1]+"</p>"+(hasSlot?slot("b"):"")+"</div>"+
+            '<div><b class="after">Po</b><p>'+ch[2]+"</p>"+(hasSlot?slot("a"):"")+"</div>"+
           "</div></div>";
       }).join("");
       html+="</div>";
@@ -616,15 +641,21 @@
       }
       cc.changes.forEach(function(ch,ci){
         var term=termFor(ch[0]);
-        if(!term)return;
-        loadElementSlot(detail.querySelector('.elph[data-slot="b'+ci+'"]'),
+        var own=ch[3];/* opcjonalne wskazane zdjęcia: {before:"img/...|URL", after:"..."} */
+        var bSlot=detail.querySelector('.elph[data-slot="b'+ci+'"]');
+        var aSlot=detail.querySelector('.elph[data-slot="a'+ci+'"]');
+        if(own&&own.before&&bSlot){fillSlot(bSlot,{src:own.before,page:own.before},ch[0]+" — przed liftingiem")}
+        else if(term)loadElementSlot(bSlot,
           cc.base+" "+term.commons,
           cc.gbase+" przed liftem "+term.gq,
           ch[0]+" — przed liftingiem",cc.genTitles,term,false);
-        loadElementSlot(detail.querySelector('.elph[data-slot="a'+ci+'"]'),
+        else if(bSlot)bSlot.remove();
+        if(own&&own.after&&aSlot){fillSlot(aSlot,{src:own.after,page:own.after},ch[0]+" — po liftingu")}
+        else if(term)loadElementSlot(aSlot,
           cc.base+" facelift "+term.commons,
           cc.gbase+" lift facelift "+term.gq,
           ch[0]+" — po liftingu",null,term,true);
+        else if(aSlot)aSlot.remove();
       });
     }
     if(o.gallery)loadGallery(o.gallery);

@@ -515,6 +515,62 @@ svg.wires{position:absolute;inset:0;pointer-events:none;overflow:visible}
 .lamp .shot figcaption{font-size:10.5px;color:var(--muted);margin-top:4px;line-height:1.3}
 @media (max-width:720px){.lamp{grid-template-columns:1fr}}
 
+/* ---------- przewodnik po nazwach ---------- */
+.guide-cta{
+  display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+  margin:18px 0 0;padding:14px 18px;text-decoration:none;
+  background:var(--surface);border:1px solid var(--line);border-radius:12px;
+  transition:border-color .15s,transform .15s;
+}
+.guide-cta:hover{border-color:var(--accent);transform:translateY(-2px)}
+.guide-cta b{color:var(--text);font-size:14px}
+.guide-cta span{color:var(--muted);font-size:12.5px;max-width:64ch}
+.guide-cta .arr{margin-left:auto;color:var(--accent);font-size:18px;font-weight:600}
+
+.gsec{margin-top:30px}
+.gsec>h3{
+  font-family:"Bahnschrift","DIN Alternate","Franklin Gothic Medium","Arial Narrow",sans-serif;
+  font-size:15px;letter-spacing:.14em;text-transform:uppercase;
+  margin:0 0 6px;padding-bottom:8px;border-bottom:1px solid var(--line);
+}
+.gintro{color:var(--muted);font-size:13.5px;margin:0 0 16px;max-width:74ch}
+.decoder{
+  display:flex;align-items:stretch;gap:10px;flex-wrap:wrap;
+  background:var(--surface);border:1px solid var(--line);border-radius:12px;
+  padding:14px 16px;margin:0 0 12px;
+}
+.dseg{display:flex;flex-direction:column;gap:6px;max-width:220px}
+.dseg b{
+  align-self:flex-start;
+  font-family:"Bahnschrift","DIN Alternate","Franklin Gothic Medium","Arial Narrow",sans-serif;
+  font-size:17px;letter-spacing:.04em;
+  background:var(--surface2);border:1px solid var(--line);border-radius:8px;
+  padding:4px 10px;
+}
+.dseg span{font-size:11.5px;color:var(--muted);line-height:1.4}
+.dplus{align-self:flex-start;padding-top:6px;color:var(--muted);font-weight:600}
+.gsub{
+  margin:22px 0 8px;font-size:13px;font-weight:600;
+  letter-spacing:.06em;text-transform:uppercase;color:var(--accent);
+}
+.gtable{width:100%;border-collapse:collapse;font-size:13px}
+.gtable td{
+  padding:9px 12px 9px 0;border-bottom:1px solid var(--line-soft);
+  vertical-align:top;color:var(--muted);line-height:1.5;
+}
+.gtable td:last-child{padding-right:0}
+.bdgcell{width:1%;white-space:nowrap;padding-right:16px}
+.bdg{
+  display:inline-block;font-weight:600;color:var(--text);font-size:12.5px;
+  background:var(--surface2);border:1px solid var(--line);border-radius:999px;
+  padding:3px 11px;white-space:nowrap;
+}
+@media (max-width:640px){
+  .bdgcell{white-space:normal}
+  .bdg{white-space:normal}
+  .guide-cta .arr{display:none}
+}
+
 /* ---------- insight / footer ---------- */
 .insight{margin-top:44px;max-width:76ch}
 .insight h3{margin-bottom:12px}

@@ -88,6 +88,22 @@
           ["Konsola","dźwignia automatu","mały przełącznik zamiast lewarka"],
           ["Pas przedni","zderzaki z 2019 r.","nowe zderzaki, węższe reflektory LED"]],
          img:{before:"BMW G20 2019 330i",after:"BMW G20 2022 facelift"}}
+       ]},
+      {cls:"X5",name:"X5",sub:"SUV klasy wyższej (od 1999)",
+       gens:[["E53",1999,2006],["E70",2006,2013],["F15",2013,2018],["G05",2018,2027]],
+       fl:[
+        {gen:"E53",year:2003,desc:"Lifting, przy którym zadebiutował xDrive — elektronicznie sterowany napęd 4×4, dziś znak firmowy całej gamy BMW.",
+         changes:[
+          ["Napęd","stały rozdział momentu 38:62","xDrive — sprzęgło wielopłytkowe o zmiennym rozdziale"],
+          ["Reflektory","ksenony z klasyczną grafiką","nowa grafika z ringami „angel eyes”"],
+          ["Silniki","M54/M62","nowe 4.4 V8 (N62) i mocniejszy 3.0d"]],
+         img:{before:"BMW E53 2000 X5",after:"BMW E53 2004 facelift"}},
+        {gen:"G05",year:2023,desc:"Curved Display z iDrive 8, przeprojektowane światła i hybrydy — X5 dogania limuzyny pod względem kokpitu.",
+         changes:[
+          ["Kokpit","zegary 12,3″ + osobny ekran","zakrzywiona tafla Curved Display z iDrive 8"],
+          ["Światła","adaptacyjny LED","Matrix LED, opcjonalne „Iconic Glow” w atrapie"],
+          ["Napęd","45e / M50i","plug-in 50e (490 KM) i miękkie hybrydy 48 V"]],
+         img:{before:"BMW G05 2019 X5",after:"BMW G05 2023 facelift"}}
        ]}
     ],
     events:[
@@ -120,7 +136,12 @@
       {cls:"3",year:1985,gen:"E30",cat:"naped",sub:"awd",title:"325iX — pierwsze 4×4 BMW",desc:"Stały napęd obu osi z centralnym dyferencjałem wiskotycznym — protoplasta dzisiejszego xDrive, dwa lata przed 4MATIC."},
       {cls:"3",year:2012,gen:"F30",cat:"ekrany",sub:"ekran",title:"Wolnostojący ekran",desc:"Seria 3 wprowadza ekran „tabletowy” nad konsolą — dwa lata przed Mercedesem W205. Stylistyczny standard następnej dekady."},
       {cls:"3",year:2019,gen:"G20",cat:"zegary",sub:"cyfrowe",title:"Live Cockpit Professional",desc:"W pełni cyfrowe zegary 12,3″ w serii 3 — sześć lat po klasie S, cztery po serii 7."},
-      {cls:"3",year:2019,gen:"G20",cat:"asyst",sub:"parkowanie",title:"Reversing Assistant",desc:"Auto zapamiętuje ostatnie 50 m jazdy i samo wycofuje po własnych śladach — ratunek w wąskich uliczkach i garażach."}
+      {cls:"3",year:2019,gen:"G20",cat:"asyst",sub:"parkowanie",title:"Reversing Assistant",desc:"Auto zapamiętuje ostatnie 50 m jazdy i samo wycofuje po własnych śladach — ratunek w wąskich uliczkach i garażach."},
+      /* ---- X5 ---- */
+      {cls:"X5",year:1999,gen:"E53",cat:"podwozie",sub:"pneumatyka",title:"SAV z pneumatyką tylnej osi",desc:"BMW nazwało X5 „Sports Activity Vehicle”: samonośne nadwozie, prowadzenie limuzyny i opcjonalne pneumatyczne zawieszenie tylnej osi zamiast terenowej ramy."},
+      {cls:"X5",year:2003,gen:"E53",cat:"naped",sub:"awd",title:"xDrive",desc:"Debiut xDrive: elektronicznie sterowane sprzęgło wielopłytkowe płynnie przerzuca moment między osiami. Dziś to najpopularniejsze oznaczenie w cennikach BMW."},
+      {cls:"X5",year:2013,gen:"F15",cat:"zegary",sub:"hud",title:"Head-Up Display w X5",desc:"Kolorowy wyświetlacz przezierny trafia do SUV-a — dekadę po premierze w serii 5."},
+      {cls:"X5",year:2018,gen:"G05",cat:"lampy",sub:"przednie",title:"Laserlight w SUV-ie",desc:"Reflektory laserowe o zasięgu do 500 m schodzą z limuzyn do SUV-a; do tego pakiet xOffroad z reduktorami charakterystyki napędu."}
     ]
   };
 })();
